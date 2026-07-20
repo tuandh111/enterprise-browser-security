@@ -161,3 +161,5 @@ func (uc *UserUseCase) SyncADUsers(ctx context.Context) (int, error) {
 
 	return created, nil
 }
+
+

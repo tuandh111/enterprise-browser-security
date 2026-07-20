@@ -119,3 +119,15 @@ func (r *UserRepository) LockAccount(ctx context.Context, id uuid.UUID, until ti
 		"locked_until": until,
 	}).Error
 }
+func (r *UserRepository) GetFirstUser(ctx context.Context) (*domain.User, error) {
+    var user domain.User
+    // Dùng Raw SQL để debug
+    result := r.DB.WithContext(ctx).Raw("SELECT * FROM users LIMIT 1").Scan(&user)
+    if result.Error != nil {
+        return nil, result.Error
+    }
+    if result.RowsAffected == 0 {
+        return nil, fmt.Errorf("no rows found")
+    }
+    return &user, nil
+}

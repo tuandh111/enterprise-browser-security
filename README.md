@@ -279,3 +279,17 @@ Enterprise License - For internal use only.
 ## 🤝 Support
 
 For support, contact the Enterprise Security Team at security@enterprise.local.
+
+docker logs -f ebs-backend
+
+Invoke-RestMethod -Uri http://localhost:8080/api/v1/auth/login -Method POST -Body '{"username":"admin","password":"Admin@Enterprise2024!"}' -ContentType "application/json"
+
+cd D:\Software\Github\enterprise-browser-security
+docker-compose down -v
+docker rm -f ebs-backend ebs-frontend ebs-nginx ebs-postgres ebs-redis 2>$null
+docker volume rm enterprise-browser-security_postgres_data enterprise-browser-security_redis_data 2>$null
+docker volume prune -f
+docker rmi -f enterprise-browser-security-backend enterprise-browser-security-frontend 2>$null
+docker-compose up -d --build
+Start-Sleep -Seconds 30
+docker-compose ps

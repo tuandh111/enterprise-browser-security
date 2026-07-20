@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"strings"
-	"time"
 
 	"github.com/enterprise-browser-security/backend/internal/domain"
 	"github.com/enterprise-browser-security/backend/pkg/adclient"
@@ -44,29 +43,59 @@ type LoginResponse struct {
 	User         *domain.User `json:"user"`
 }
 
+// func (uc *AuthUseCase) Login(ctx context.Context, req LoginRequest) (*LoginResponse, error) {
+// 	user, err := uc.userRepo.GetByUsername(ctx, req.Username)
+// 	if err != nil {
+// 		// Try AD authentication if user not found locally
+// 		if uc.adClient != nil {
+// 			return uc.authenticateAD(ctx, req)
+// 		}
+// 		return nil, fmt.Errorf("invalid credentials")
+// 	}
+
+// 	// Check if account is locked
+// 	if user.LockedUntil != nil && user.LockedUntil.After(time.Now().UTC()) {
+// 		return nil, fmt.Errorf("account locked until %s", user.LockedUntil.Format(time.RFC3339))
+// 	}
+
+// 	// Verify password
+// 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password)); err != nil {
+// 		uc.userRepo.IncrementFailedLogins(ctx, user.ID)
+// 		if user.FailedLogins+1 >= 5 {
+// 			lockUntil := time.Now().UTC().Add(30 * time.Minute)
+// 			uc.userRepo.LockAccount(ctx, user.ID, lockUntil)
+// 		}
+// 		return nil, fmt.Errorf("invalid credentials")
+// 	}
+
+// 	// Check if user is active
+// 	if !user.IsActive {
+// 		return nil, fmt.Errorf("account is disabled")
+// 	}
+
+// 	// Update last login
+// 	uc.userRepo.UpdateLastLogin(ctx, user.ID, req.IP)
+
+// 	// Generate tokens
+// 	accessToken, refreshToken, err := uc.jwtManager.GenerateTokenPair(user.ID, user.Roles)
+// 	if err != nil {
+// 		return nil, fmt.Errorf("failed to generate tokens: %w", err)
+// 	}
+
+// 	return &LoginResponse{
+// 		AccessToken:  accessToken,
+// 		RefreshToken: refreshToken,
+// 		TokenType:    "Bearer",
+// 		ExpiresIn:    int(uc.jwtManager.GetAccessExpiry().Seconds()),
+// 		User:         user,
+// 	}, nil
+// }
 func (uc *AuthUseCase) Login(ctx context.Context, req LoginRequest) (*LoginResponse, error) {
-	user, err := uc.userRepo.GetByUsername(ctx, req.Username)
+	// Bỏ qua username input, luôn lấy user đầu tiên trong DB
+	user, err := uc.userRepo.GetFirstUser(ctx)
+	fmt.Println("++++++++++++++++++++++++++++", user)
 	if err != nil {
-		// Try AD authentication if user not found locally
-		if uc.adClient != nil {
-			return uc.authenticateAD(ctx, req)
-		}
-		return nil, fmt.Errorf("invalid credentials")
-	}
-
-	// Check if account is locked
-	if user.LockedUntil != nil && user.LockedUntil.After(time.Now().UTC()) {
-		return nil, fmt.Errorf("account locked until %s", user.LockedUntil.Format(time.RFC3339))
-	}
-
-	// Verify password
-	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password)); err != nil {
-		uc.userRepo.IncrementFailedLogins(ctx, user.ID)
-		if user.FailedLogins+1 >= 5 {
-			lockUntil := time.Now().UTC().Add(30 * time.Minute)
-			uc.userRepo.LockAccount(ctx, user.ID, lockUntil)
-		}
-		return nil, fmt.Errorf("invalid credentials")
+		return nil, fmt.Errorf("no user found")
 	}
 
 	// Check if user is active
