@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Blocked</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      text-align: center;
+      max-width: 500px;
+      padding: 40px;
+    }
+    .icon {
+      width: 80px;
+      height: 80px;
+      background: #fee2e2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 16px;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .url {
+      background: #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #475569;
+      word-break: break-all;
+      margin: 16px 0;
+      display: inline-block;
+    }
+    .details {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: left;
+    }
+    .details h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    .details p {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 12px 24px;
+      background: #3b82f6;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #2563eb; }
+    .footer {
+      margin-top: 32px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🚫</div>
+    <h1>Access Blocked</h1>
+    <p>This website has been blocked by your organization's security policy.</p>
+    <p class="url" id="blocked-url"></p>
+
+    <div class="details">
+      <h2>Block Details</h2>
+      <p><strong>Category:</strong> <span id="category">Restricted Content</span></p>
+      <p><strong>Policy:</strong> <span id="policy">URL Filtering Policy</span></p>
+      <p><strong>Reason:</strong> <span id="reason">This site is not permitted for business use.</span></p>
+    </div>
+
+    <a href="javascript:history.back()" class="btn">← Go Back</a>
+
+    <div class="footer">
+      <p>Enterprise Browser Security Platform</p>
+      <p>If you believe this is an error, contact your IT administrator.</p>
+    </div>
+  </div>
+
+  <script>
+    const url = new URL(window.location.href);
+    const blockedUrl = url.searchParams.get('url') || 'Unknown URL';
+    document.getElementById('blocked-url').textContent = blockedUrl;
+    document.getElementById('category').textContent = url.searchParams.get('category') || 'Restricted Content';
+    document.getElementById('reason').textContent = url.searchParams.get('reason') || 'This site is not permitted for business use.';
+  </script>
+</body>
+</html>

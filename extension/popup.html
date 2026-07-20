@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 320px; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; }
+    .header { background: #1e40af; color: white; padding: 16px; text-align: center; }
+    .header h1 { font-size: 16px; font-weight: 600; }
+    .header p { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+    .status { padding: 12px 16px; background: white; border-bottom: 1px solid #e2e8f0; }
+    .status-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+    .status-label { font-size: 13px; color: #64748b; }
+    .status-value { font-size: 13px; font-weight: 600; color: #1e293b; }
+    .status-value.active { color: #22c55e; }
+    .status-value.blocked { color: #ef4444; }
+    .info { padding: 16px; }
+    .info-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+    .info-icon { width: 32px; height: 32px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .info-text { flex: 1; }
+    .info-label { font-size: 12px; color: #64748b; }
+    .info-value { font-size: 13px; font-weight: 500; color: #1e293b; }
+    .footer { padding: 12px 16px; background: white; border-top: 1px solid #e2e8f0; text-align: center; }
+    .footer a { color: #3b82f6; text-decoration: none; font-size: 12px; }
+    .footer a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔒 Enterprise Security</h1>
+    <p>Browser Protection Active</p>
+  </div>
+
+  <div class="status">
+    <div class="status-item">
+      <span class="status-label">Protection Status</span>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">Policies Loaded</span>
+      <span class="status-value" id="policy-count">Loading...</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">Last Sync</span>
+      <span class="status-value" id="last-sync">Loading...</span>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="info-item">
+      <div class="info-icon">💻</div>
+      <div class="info-text">
+        <div class="info-label">Device</div>
+        <div class="info-value" id="device-name">Loading...</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">👤</div>
+      <div class="info-text">
+        <div class="info-label">User</div>
+        <div class="info-value" id="user-name">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="options.html" target="_blank">Open Dashboard</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
